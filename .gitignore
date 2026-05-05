@@ -2,3 +2,36 @@ AWS_ACCESS_KEY_ID=your_access_key_here
 AWS_SECRET_ACCESS_KEY=your_secret_key_here
 AWS_REGION=us-east-1
 S3_BUCKET_NAME=yourname-nexaplay-dashboards
+
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.env
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Docker
+*.pid
+
+# Node (if any frontend later)
+node_modules/
+
+# Grafana temp data (if created)
+grafana/data/
+
+# Misc
+*.swp

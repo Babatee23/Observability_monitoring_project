@@ -1,0 +1,32 @@
+# 🎯 Global configuration affecting all scrape jobs
+global:
+  scrape_interval: 15s      # How often to scrape targets
+  evaluation_interval: 15s  # How often to evaluate rules
+
+rule_files:
+  - "rules/alerts.yaml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - alertmanager:9093
+
+
+# 📝 Rule files (for alerting - we'll expand this later)
+
+# 🔍 Scrape configurations - where the magic happens
+scrape_configs:
+  # Our FastAPI application
+  - job_name: 'fastapi-app'
+    static_configs:
+      - targets: ['fastapi:8000']  # Docker service name
+    scrape_interval: 15s           # Frequent scraping for real-time data
+    metrics_path: '/metrics'      # Our metrics endpoint
+    scrape_timeout: 10s
+    
+  # Self-monitoring - monitor Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+    scrape_interval: 15s
